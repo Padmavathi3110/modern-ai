@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIverse — Modern AI Tools Directory</title>
+    <meta name="description" content="Discover the best AI tools for chat, image generation, video, coding, productivity and writing. Curated directory of 30+ top AI tools.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Sticky Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <span>AIverse</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#tools">Tools</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-ghost" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#tools" class="btn-primary btn-small">Explore</a>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#tools">Tools</a>
+            <a href="#categories">Categories</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+            <div class="badge">
+                <span class="pulse-dot"></span>
+                <span>Curated directory of 30+ top AI tools</span>
+            </div>
+            <h1 class="hero-title">
+                Discover the <span class="gradient-text">Best AI Tools</span><br>
+                Powering the Future
+            </h1>
+            <p class="hero-subtitle">
+                Your gateway to the most powerful artificial intelligence tools. Chat, create, code and build faster with our handpicked collection.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Search AI tools by name, description or category..."
+                    autocomplete="off"
+                >
+                <button class="search-clear" id="searchClear" aria-label="Clear search">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <kbd class="search-shortcut">⌘K</kbd>
+            </div>
+
+            <!-- Quick stats -->
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num" data-target="36">0</div>
+                    <div class="stat-label">AI Tools</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-num" data-target="6">0</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <div class="stat-num" data-target="100">0</div>
+                    <div class="stat-label">% Free to Browse</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <h2>Browse by Category</h2>
+            <p>Filter tools by your specific use case</p>
+        </div>
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="all">
+                <i class="fa-solid fa-grid-2"></i>
+                <span>All Tools</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="chatbots">
+                <i class="fa-regular fa-comments"></i>
+                <span>Chatbots</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="image">
+                <i class="fa-regular fa-image"></i>
+                <span>Image Generation</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="video">
+                <i class="fa-solid fa-video"></i>
+                <span>Video Generation</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="coding">
+                <i class="fa-solid fa-code"></i>
+                <span>Coding</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="productivity">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Productivity</span>
+                <span class="filter-count">0</span>
+            </button>
+            <button class="filter-btn" data-category="writing">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Writing</span>
+                <span class="filter-count">0</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Tools Grid -->
+    <section class="tools-section" id="tools">
+        <div class="section-header">
+            <div class="section-header-row">
+                <h2>All AI Tools</h2>
+                <span class="results-count" id="resultsCount">0 tools found</span>
+            </div>
+            <div class="sort-bar">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="popular">Most Popular</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="tools-grid" id="toolsGrid">
+            <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+            <div class="empty-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3>No tools found</h3>
+            <p>Try adjusting your search or filter criteria.</p>
+            <button class="btn-primary" id="resetBtn">Clear Filters</button>
+        </div>
+    </section>
+
+    <!-- About / CTA Section -->
+    <section class="about" id="about">
+        <div class="about-card">
+            <div class="about-content">
+                <h2>Stay ahead of the AI curve</h2>
+                <p>We update this directory weekly with the latest and greatest AI tools. Bookmark us and never miss a breakthrough.</p>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Hand-picked quality tools</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Updated weekly</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fa-solid fa-check"></i>
+                        <span>No ads, no clutter</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-cta">
+                <div class="cta-box">
+                    <i class="fa-solid fa-bookmark cta-icon"></i>
+                    <h3>Bookmark AIverse</h3>
+                    <p>Press <kbd>Ctrl</kbd> + <kbd>D</kbd> to save this page</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <span>AIverse</span>
+                </a>
+                <p>The modern AI tools directory. Discover, compare, and use the best AI tools on the web.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <a href="#" data-cat="chatbots">Chatbots</a>
+                    <a href="#" data-cat="image">Image Generation</a>
+                    <a href="#" data-cat="video">Video Generation</a>
+                    <a href="#" data-cat="coding">Coding</a>
+                </div>
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <a href="#" data-cat="productivity">Productivity</a>
+                    <a href="#" data-cat="writing">Writing</a>
+                    <a href="#about">About</a>
+                    <a href="#home">Back to top</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AIverse. Built with <i class="fa-solid fa-heart"></i> for the AI community.</p>
+            <p>All product names, logos, and brands are property of their respective owners.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
